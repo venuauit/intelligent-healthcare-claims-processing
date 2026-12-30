@@ -34,6 +34,7 @@ This application leverages Azure AI services to extract healthcare claims data f
 ## Technology Stack
 
 | Technology | Purpose |
+
 | Python | Application development and orchestration |
 | Azure AI Document Intelligence | Document analysis, OCR and data extraction |
 | Azure OpenAI | Intelligent data enhancement and normalization |
