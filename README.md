@@ -34,7 +34,6 @@ This application leverages Azure AI services to extract healthcare claims data f
 ## Technology Stack
 
 | Technology | Purpose |
-|---|---|
 | Python | Application development and orchestration |
 | Azure AI Document Intelligence | Document analysis, OCR and data extraction |
 | Azure OpenAI | Intelligent data enhancement and normalization |
@@ -60,7 +59,6 @@ This application leverages Azure AI services to extract healthcare claims data f
 ## Repository Structure
 
 intelligent-healthcare-claims-processing/
-│
 ├── blob_storage.py
 ├── extract_documents.py
 ├── enhance_documents.py
@@ -75,7 +73,6 @@ intelligent-healthcare-claims-processing/
 ## Application Components
 
 | File | Description |
-|---|---|
 | blob_storage.py | Handles Azure Blob Storage operations for input and output files. |
 | extract_documents.py | Processes claim documents using Azure AI Document Intelligence and generates extracted JSON data. |
 | enhance_documents.py | Uses Azure OpenAI to enhance and normalize extracted healthcare information. |
