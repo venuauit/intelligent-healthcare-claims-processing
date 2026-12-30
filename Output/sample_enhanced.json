@@ -1,0 +1,188 @@
+{
+    "source_file": "sampleUB-04_inpatient.pdf",
+    "model_deployment": "gpt-4.1-mini",
+    "claim": {
+        "document_type": "UB-04",
+        "claim_type": "Institutional",
+        "patient": {
+            "name": "MEMBER, IM A",
+            "date_of_birth": "1975-09-25",
+            "sex": null,
+            "account_number": "03 7654321",
+            "medical_record_number": null
+        },
+        "insurance": {
+            "insured_name": "SAME",
+            "insured_id": "1234567890",
+            "payer_name": "T19 Medicaid",
+            "policy_number": ""
+        },
+        "provider": {
+            "billing_provider_name": "IM BILLING HOSPITAL 1 W. WILSON ANYTOWN WI 55555-1234",
+            "billing_provider_npi": "0111111110"
+        },
+        "diagnosis_codes": [
+            {
+                "pointer": null,
+                "code": "9661"
+            },
+            {
+                "pointer": null,
+                "code": "78039"
+            },
+            {
+                "pointer": null,
+                "code": "72989"
+            },
+            {
+                "pointer": null,
+                "code": "7813"
+            },
+            {
+                "pointer": null,
+                "code": "43820"
+            },
+            {
+                "pointer": null,
+                "code": "43811"
+            }
+        ],
+        "service_lines": [
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0120",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "4.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0250",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "19.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0271",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "19.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0272",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "8.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0300",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "6.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0305",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "1.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0324",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "1.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0350",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "1.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0420",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "5.0",
+                "charge": null
+            },
+            {
+                "service_from_date": null,
+                "service_to_date": null,
+                "procedure_code": null,
+                "revenue_code": "0424",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "1.0",
+                "charge": null
+            }
+        ],
+        "admission": {
+            "admission_date": "2011-05-08",
+            "statement_from_date": "2011-05-08",
+            "statement_to_date": "2011-09-08",
+            "discharge_status": "01",
+            "type_of_bill": "111"
+        },
+        "billing": {
+            "total_charge": null,
+            "amount_paid": null,
+            "currency": "USD"
+        },
+        "extraction_warnings": [
+            "Patient sex field is unselected and thus unknown.",
+            "Medical record number is missing.",
+            "No procedure codes or service dates found for service lines.",
+            "Service line charges are missing.",
+            "Diagnosis pointers for service lines are missing."
+        ]
+    },
+    "validation": {
+        "status": "REVIEW_REQUIRED",
+        "issues": [
+            "Patient sex field is unselected and thus unknown.",
+            "Medical record number is missing.",
+            "No procedure codes or service dates found for service lines.",
+            "Service line charges are missing.",
+            "Diagnosis pointers for service lines are missing.",
+            "Total claim charge is missing or invalid.",
+            "One or more service charges are invalid."
+        ]
+    },
+    "token_usage": {
+        "input_tokens": 4888,
+        "output_tokens": 762
+    }
+}
