@@ -1,0 +1,202 @@
+
+# Intelligent Healthcare Claims Processing
+
+An AI-powered healthcare claims document processing application that automates data extraction from CMS-1500 and UB-04 claim forms using Azure AI Document Intelligence, Azure OpenAI, Azure Blob Storage, and Python.
+
+## Project Overview
+
+Healthcare payer organizations process large volumes of claim documents containing patient, provider, diagnosis, procedure, insurance, and billing information.
+
+This application leverages Azure AI services to extract healthcare claims data from PDF documents, transform the extracted information into structured JSON, and prepare it for downstream database storage and healthcare system integration.
+
+## Business Objectives
+
+- Automate healthcare claims document processing.
+- Reduce dependency on traditional PDF processing tools.
+- Minimize manual data entry and processing errors.
+- Standardize extracted healthcare claims information.
+- Enable integration with healthcare payer platforms such as TriZetto QNXT.
+- Establish a foundation for Generative AI and intelligent claims automation.
+
+## Key Features
+
+- CMS-1500 professional claim form processing.
+- UB-04 institutional claim form processing.
+- AI-powered document analysis and OCR.
+- Raw JSON generation from document analysis results.
+- Simplified, structured healthcare claims JSON generation.
+- Azure OpenAI-based data enhancement.
+- Standardized healthcare claims schema.
+- Azure Blob Storage integration for input and output files.
+- Environment-based application configuration.
+- Database-ready output for downstream integration.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Application development and orchestration |
+| Azure AI Document Intelligence | Document analysis, OCR and data extraction |
+| Azure OpenAI | Intelligent data enhancement and normalization |
+| Azure Blob Storage | Input document and output JSON storage |
+| JSON | Structured healthcare data representation |
+| REST APIs | Integration with Azure AI services |
+| Visual Studio Code | Development environment |
+| GitHub | Source code management and version control |
+
+## Application Workflow
+
+1. Upload CMS-1500 or UB-04 healthcare claim documents to Azure Blob Storage.
+2. Retrieve input PDF documents using the Python application.
+3. Submit documents to Azure AI Document Intelligence for analysis.
+4. Extract text, tables, and relevant healthcare claims information.
+5. Generate raw JSON from the document analysis response.
+6. Transform extracted information into simplified JSON.
+7. Enhance and normalize extracted information using Azure OpenAI.
+8. Map the information to a standardized healthcare claims schema.
+9. Store generated JSON files in Azure Blob Storage.
+10. Make structured data available for downstream database and healthcare system integration.
+
+## Repository Structure
+
+intelligent-healthcare-claims-processing/
+│
+├── blob_storage.py
+├── extract_documents.py
+├── enhance_documents.py
+├── healthcare_schema.py
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+## Application Components
+
+| File | Description |
+|---|---|
+| blob_storage.py | Handles Azure Blob Storage operations for input and output files. |
+| extract_documents.py | Processes claim documents using Azure AI Document Intelligence and generates extracted JSON data. |
+| enhance_documents.py | Uses Azure OpenAI to enhance and normalize extracted healthcare information. |
+| healthcare_schema.py | Defines the standardized structure for healthcare claims information. |
+| .env.example | Provides placeholders for application configuration. |
+| requirements.txt | Defines required Python dependencies. |
+| .gitignore | Excludes sensitive and environment-specific files from version control. |
+
+## Prerequisites
+
+- Python 3.10 or later
+- Microsoft Azure subscription
+- Azure AI Document Intelligence resource
+- Azure OpenAI resource and model deployment
+- Azure Storage Account
+- Git
+- Visual Studio Code (optional)
+
+## Installation and Configuration
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/venuauit/intelligent-healthcare-claims-processing.git
+cd YOUR-REPOSITORY
+```
+
+### 2. Create a Python virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment on Windows:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a local `.env` file using `.env.example` as a template. Configure the required Azure Document Intelligence, Azure OpenAI, and Azure Blob Storage settings.
+
+### 5. Execute the application
+
+Run the document extraction module:
+
+```bash
+python extract_documents.py
+```
+
+Run the document enhancement module:
+
+```bash
+python enhance_documents.py
+```
+
+## Sample Structured JSON Output
+
+The following example illustrates a simplified healthcare claims JSON structure using synthetic data.
+
+```json
+{
+  "claim_type": "CMS-1500",
+  "claim_id": "SAMPLE-001",
+  "patient": {
+    "name": "Sample Patient",
+    "member_id": "MEM001"
+  },
+  "provider": {
+    "name": "Sample Medical Practice"
+  },
+  "diagnosis_codes": [
+    "I10"
+  ],
+  "service_lines": [
+    {
+      "procedure_code": "99213",
+      "units": 1,
+      "charge_amount": 150.00
+    }
+  ],
+  "total_charge": 150.00
+}
+```
+
+## Business Benefits
+
+- Reduced manual document processing.
+- Improved healthcare data standardization.
+- Reduced dependency on third-party PDF extraction tools.
+- Improved potential for claims processing automation.
+- Simplified integration with downstream healthcare applications.
+- Scalable foundation for AI-driven healthcare solutions.
+
+## Security and Responsible AI
+
+- Environment-based credential management.
+- Protection of sensitive configuration information.
+- Use of synthetic healthcare data for demonstration.
+- Human review of AI-generated or enhanced claims information.
+- Validation of extracted information before downstream processing.
+
+## Disclaimer
+
+This application is a personal proof of concept developed for educational and demonstration purposes. It is not intended for production claims adjudication or clinical decision-making.
+
+Only synthetic healthcare documents and sample data should be used for public demonstrations.
+
+## License
+
+Refer to the LICENSE file for licensing information.
+
+## Author
+
+Venugopal Subramanian
+
+Senior Cloud and Software Engineer | Healthcare Technology | Azure AI | Generative AI | Intelligent Automation
