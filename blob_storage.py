@@ -117,3 +117,19 @@ def list_simplified_json():
         )
         if blob.name.endswith("_simplified.json")
     ]
+
+def upload_pdf(pdf_bytes, blob_name):
+
+    blob_client = input_container_client.get_blob_client(
+        blob_name
+    )
+
+    blob_client.upload_blob(
+        pdf_bytes,
+        overwrite=False,
+        content_settings=ContentSettings(
+            content_type="application/pdf"
+        )
+    )
+
+    return blob_client.url
