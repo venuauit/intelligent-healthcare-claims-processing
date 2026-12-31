@@ -91,6 +91,7 @@ flowchart TD
 
 ## Repository Structure
 
+```text
 intelligent-healthcare-claims-processing/
 ├── main.py
 ├── blob_storage.py
@@ -102,6 +103,7 @@ intelligent-healthcare-claims-processing/
 ├── requirements.txt
 ├── LICENSE
 └── README.md
+```
 
 ## Prerequisites
 
@@ -175,6 +177,7 @@ curl.exe -X POST "http://127.0.0.1:8000/api/claims/extract" -F "file=@C:\Healthc
 
 ### Expected Rest API Response
 
+```json
 {
   "processing_id": "bdb88b8d987f4fffa37e9de5d900f1fe",
   "status": "COMPLETED",
@@ -193,6 +196,7 @@ curl.exe -X POST "http://127.0.0.1:8000/api/claims/extract" -F "file=@C:\Healthc
     "enhanced_json": "enhanced/bdb88b8d987f4fffa37e9de5d900f1fe/sampleUB-04_inpatient_enhanced.json"
   }
 }
+```
 
 ## Sample Structured JSON Output
 
