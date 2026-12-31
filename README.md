@@ -122,20 +122,6 @@ intelligent-healthcare-claims-processing/
 └── README.md
 ```
 
-## Application Components
-
-```text
-| File | Description |
-
-| blob_storage.py | Handles Azure Blob Storage operations for input and output files. |
-| extract_documents.py | Processes claim documents using Azure AI Document Intelligence and generates extracted JSON data. |
-| enhance_documents.py | Uses Azure OpenAI to enhance and normalize extracted healthcare information. |
-| healthcare_schema.py | Defines the standardized structure for healthcare claims information. |
-| .env.example | Provides placeholders for application configuration. |
-| requirements.txt | Defines required Python dependencies. |
-| .gitignore | Excludes sensitive and environment-specific files from version control. |
-```
-
 ## Prerequisites
 
 ```text
@@ -148,7 +134,7 @@ intelligent-healthcare-claims-processing/
 - Visual Studio Code (optional)
 ```
 
-## Installation and Configuration
+## Setup
 
 ### 1. Clone the repository
 
@@ -221,23 +207,6 @@ The following example illustrates a simplified healthcare claims JSON structure 
   "total_charge": 150.00
 }
 ```
-
-## Business Benefits
-
-- Reduced manual document processing.
-- Improved healthcare data standardization.
-- Reduced dependency on third-party PDF extraction tools.
-- Improved potential for claims processing automation.
-- Simplified integration with downstream healthcare applications.
-- Scalable foundation for AI-driven healthcare solutions.
-
-## Security and Responsible AI
-
-- Environment-based credential management.
-- Protection of sensitive configuration information.
-- Use of synthetic healthcare data for demonstration.
-- Human review of AI-generated or enhanced claims information.
-- Validation of extracted information before downstream processing.
 
 ## Disclaimer
 
