@@ -126,6 +126,7 @@ intelligent-healthcare-claims-processing/
 
 ```text
 | File | Description |
+
 | blob_storage.py | Handles Azure Blob Storage operations for input and output files. |
 | extract_documents.py | Processes claim documents using Azure AI Document Intelligence and generates extracted JSON data. |
 | enhance_documents.py | Uses Azure OpenAI to enhance and normalize extracted healthcare information. |
