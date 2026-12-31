@@ -81,6 +81,7 @@ CMS-1500 / UB-04 Claim Forms (PDF)
 
 ## Technology Stack
 
+```text
 | Technology | Purpose |
 
 | Python | Application development and orchestration |
@@ -91,6 +92,7 @@ CMS-1500 / UB-04 Claim Forms (PDF)
 | REST APIs | Integration with Azure AI services |
 | Visual Studio Code | Development environment |
 | GitHub | Source code management and version control |
+```
 
 ## Application Workflow
 
@@ -122,6 +124,7 @@ intelligent-healthcare-claims-processing/
 
 ## Application Components
 
+```text
 | File | Description |
 | blob_storage.py | Handles Azure Blob Storage operations for input and output files. |
 | extract_documents.py | Processes claim documents using Azure AI Document Intelligence and generates extracted JSON data. |
@@ -130,9 +133,11 @@ intelligent-healthcare-claims-processing/
 | .env.example | Provides placeholders for application configuration. |
 | requirements.txt | Defines required Python dependencies. |
 | .gitignore | Excludes sensitive and environment-specific files from version control. |
+```
 
 ## Prerequisites
 
+```text
 - Python 3.10 or later
 - Microsoft Azure subscription
 - Azure AI Document Intelligence resource
@@ -140,6 +145,7 @@ intelligent-healthcare-claims-processing/
 - Azure Storage Account
 - Git
 - Visual Studio Code (optional)
+```
 
 ## Installation and Configuration
 
