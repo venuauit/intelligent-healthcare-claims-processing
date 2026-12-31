@@ -61,25 +61,11 @@ flowchart TD
 - Healthcare Schema (healthcare_schema.py) — Defines a standardized data structure for representing patient, provider, insurance, diagnosis, procedure, and billing information.
 - Output Storage — Persists raw, simplified, and enhanced JSON files in Azure Blob Storage for downstream consumption.
 - Downstream Integration — Enables integration of structured claims data with healthcare databases and payer administration platforms such as TriZetto QNXT.
-                         
-## Key Features
-
-- CMS-1500 professional claim form processing.
-- UB-04 institutional claim form processing.
-- AI-powered document analysis and OCR.
-- Raw JSON generation from document analysis results.
-- Simplified, structured healthcare claims JSON generation.
-- Azure OpenAI-based data enhancement.
-- Standardized healthcare claims schema.
-- Azure Blob Storage integration for input and output files.
-- Environment-based application configuration.
-- Database-ready output for downstream integration.
 
 ## Technology Stack
 
-```text
 | Technology | Purpose |
-
+|---|---|
 | Python FastAPI | Expose endpoint to upload Medical claim PDF and extract data in JSON format |
 | Python | Application development and orchestration |
 | Azure AI Document Intelligence | Document analysis, OCR and data extraction |
@@ -186,11 +172,11 @@ curl.exe -X POST "http://127.0.0.1:8000/api/claims/extract" -F "file=@C:\Healthc
 
 ## Endpoints
 
-```table
-Method	Path	Purpose
-GET    /health	Liveness probe
-GET    /docs    Swagger UI
-POST    /api/claims/extract    PDF Processing endpoint
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /health | Liveness probe |
+| GET | /docs | Swagger UI |
+| POST | /api/claims/extract | PDF Processing endpoint |
 ```
 ### Expected Rest API Response
 
@@ -250,13 +236,13 @@ The following example illustrates a simplified healthcare claims JSON structure 
 | Environment variable | Purpose |
 |---|---|
 | `DOCUMENTINTELLIGENCE_ENDPOINT` | Azure Document Intelligence service endpoint |
-| DOCUMENTINTELLIGENCE_KEY | Authentication key for Document Intelligence |
-| AZURE_OPENAI_ENDPOINT | Azure OpenAI service endpoint |
-| AZURE_OPENAI_KEY | Authentication key for Azure OpenAI |
-| AZURE_OPENAI_DEPLOYMENT | GPT model deployment for structured data extraction |
-| AZURE_STORAGE_ACCOUNT_URL | Azure Blob Storage account endpoint |
-| AZURE_STORAGE_INPUT_CONTAINER | Container for input healthcare PDFs |
-| AZURE_STORAGE_OUTPUT_CONTAINER | Container for raw, simplified and enhanced JSON files |
+| `DOCUMENTINTELLIGENCE_KEY` | Authentication key for Document Intelligence |
+| `AZURE_OPENAI_ENDPOINT` | Azure OpenAI service endpoint |
+| `AZURE_OPENAI_KEY` | Authentication key for Azure OpenAI |
+| `AZURE_OPENAI_DEPLOYMENT` | GPT model deployment for structured data extraction |
+| `AZURE_STORAGE_ACCOUNT_URL` | Azure Blob Storage account endpoint |
+| `AZURE_STORAGE_INPUT_CONTAINER` | Container for input healthcare PDFs |
+| `AZURE_STORAGE_OUTPUT_CONTAINER` | Container for raw, simplified and enhanced JSON files |
 
 ## Disclaimer
 
