@@ -20,6 +20,40 @@ This application leverages Azure AI services to extract healthcare claims data f
 
 ## Architecture
 
+## Solution Architecture
+
+```mermaid
+flowchart TD
+    A["Client / Swagger UI / Postman"]
+    B["FastAPI Endpoint<br/>Upload CMS-1500 / UB-04 PDF"]
+    C["Azure Blob Storage - Input"]
+    D["extract_documents.py"]
+    E["Azure AI Document Intelligence<br/>OCR and Document Analysis<br/>Text and Table Extraction<br/>Claim Information Extraction"]
+    F["Raw JSON"]
+    G["Simplified JSON"]
+    H["enhance_documents.py"]
+    I["Azure OpenAI<br/>Data Enhancement<br/>Data Normalization"]
+    J["healthcare_schema.py<br/>Standardized Claim Schema"]
+    K["Enhanced JSON"]
+    L["Azure Blob Storage - Output"]
+    M["FastAPI Response"]
+
+    A --> B
+    B --> C
+    C --> D
+    D <--> E
+    D --> F
+    D --> G
+    G --> H
+    H <--> I
+    J --> H
+    H --> K
+    F --> L
+    G --> L
+    K --> L
+    L --> M
+```
+
 ```text
 CMS-1500 / UB-04 Claim Forms (PDF)
                  │
