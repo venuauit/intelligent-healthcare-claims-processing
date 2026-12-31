@@ -18,6 +18,53 @@ This application leverages Azure AI services to extract healthcare claims data f
 - Enable integration with healthcare payer platforms such as TriZetto QNXT.
 - Establish a foundation for Generative AI and intelligent claims automation.
 
+## Architecture
+
+CMS-1500 / UB-04 Claim Forms (PDF)
+                 │
+                 ▼
+     Azure Blob Storage (Input)
+                 │
+                 ▼
+       extract_documents.py
+                 │
+                 ├── Azure AI Document Intelligence
+                 │      ├── OCR and document analysis
+                 │      ├── Text and table extraction
+                 │      └── Claim information extraction
+                 │
+                 ├── Raw JSON
+                 └── Simplified JSON
+                          │
+                          ▼
+                enhance_documents.py
+                          │
+                          ├── Azure OpenAI
+                          │      ├── Data enhancement
+                          │      └── Data normalization
+                          │
+                          ├── healthcare_schema.py
+                          │      └── Standardized claim schema
+                          │
+                          └── Enhanced JSON
+                                   │
+                                   ▼
+                       Azure Blob Storage (Output)
+                          ├── Raw JSON
+                          ├── Simplified JSON
+                          └── Enhanced JSON
+                                   │
+                                   ▼
+                     Downstream Database / QNXT
+                         (Future Integration)
+
+- Azure Blob Storage (blob_storage.py) — Manages retrieval of input healthcare claim documents and storage of generated JSON files.
+- Document Extraction (extract_documents.py) — Leverages Azure AI Document Intelligence to analyze CMS-1500 and UB-04 documents, extract healthcare claims information, and generate raw and simplified JSON outputs.
+- Document Enhancement (enhance_documents.py) — Leverages Azure OpenAI to enhance, normalize, and transform extracted healthcare claims information into structured data.
+- Healthcare Schema (healthcare_schema.py) — Defines a standardized data structure for representing patient, provider, insurance, diagnosis, procedure, and billing information.
+- Output Storage — Persists raw, simplified, and enhanced JSON files in Azure Blob Storage for downstream consumption.
+- Downstream Integration (Future Enhancement) — Enables integration of structured claims data with healthcare databases and payer administration platforms such as TriZetto QNXT.
+                         
 ## Key Features
 
 - CMS-1500 professional claim form processing.
