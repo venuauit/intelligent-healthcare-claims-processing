@@ -18,8 +18,6 @@ This application leverages Azure AI services to extract healthcare claims data f
 - Enable integration with healthcare payer platforms such as TriZetto QNXT.
 - Establish a foundation for Generative AI and intelligent claims automation.
 
-## Architecture
-
 ## Solution Architecture
 
 ```mermaid
@@ -76,9 +74,8 @@ flowchart TD
 | Visual Studio Code | Development environment |
 | GitHub | Source code management and version control |
 | Swagger UI / Postman | API Testing |
-```
 
-## Application Workflow
+## Application Workflow 
 
 1. Invoke the FastAPI endpoint to upload CMS-1500 or UB-04 healthcare claim documents to Azure Blob Storage.
 2. Retrieve input PDF documents using the Python application.
@@ -94,7 +91,6 @@ flowchart TD
 
 ## Repository Structure
 
-```text
 intelligent-healthcare-claims-processing/
 ├── main.py
 ├── blob_storage.py
@@ -106,7 +102,6 @@ intelligent-healthcare-claims-processing/
 ├── requirements.txt
 ├── LICENSE
 └── README.md
-```
 
 ## Prerequisites
 
@@ -177,7 +172,7 @@ curl.exe -X POST "http://127.0.0.1:8000/api/claims/extract" -F "file=@C:\Healthc
 | GET | /health | Liveness probe |
 | GET | /docs | Swagger UI |
 | POST | /api/claims/extract | PDF Processing endpoint |
-```
+
 ### Expected Rest API Response
 
 {
