@@ -1,7 +1,7 @@
 
 # Intelligent Healthcare Claims Processing
 
-An AI-powered healthcare claims document processing application that automates data extraction from CMS-1500 and UB-04 claim forms using Azure AI Document Intelligence, Azure OpenAI, Azure Blob Storage, and Python.
+An AI-powered healthcare claims document processing application that automates data extraction from CMS-1500 and UB-04 claim forms using Azure AI Document Intelligence, Azure OpenAI, Azure Blob Storage, and Python FastAPI.
 
 ## Project Overview
 
@@ -52,45 +52,6 @@ flowchart TD
     G --> L
     K --> L
     L --> M
-```
-
-```text
-CMS-1500 / UB-04 Claim Forms (PDF)
-                 │
-                 ▼
-     Azure Blob Storage (Input)
-                 │
-                 ▼
-       extract_documents.py
-                 │
-                 ├── Azure AI Document Intelligence
-                 │      ├── OCR and document analysis
-                 │      ├── Text and table extraction
-                 │      └── Claim information extraction
-                 │
-                 ├── Raw JSON
-                 └── Simplified JSON
-                          │
-                          ▼
-                enhance_documents.py
-                          │
-                          ├── Azure OpenAI
-                          │      ├── Data enhancement
-                          │      └── Data normalization
-                          │
-                          ├── healthcare_schema.py
-                          │      └── Standardized claim schema
-                          │
-                          └── Enhanced JSON
-                                   │
-                                   ▼
-                       Azure Blob Storage (Output)
-                          ├── Raw JSON
-                          ├── Simplified JSON
-                          └── Enhanced JSON
-                                   │
-                                   ▼
-                       Downstream Database / QNXT                          
 ```
 
 - REST API Layer (main.py) — Exposes a REST API endpoint (FastAPI) to receive CMS-1500 and UB-04 healthcare claim documents, orchestrates the end-to-end document processing workflow, and returns the processing results to the client.
@@ -208,18 +169,50 @@ pip install -r requirements.txt
 
 Create a local `.env` file using `.env.example` as a template. Configure the required Azure Document Intelligence, Azure OpenAI, and Azure Blob Storage settings.
 
-### 5. Execute the application
+### 5. Run the API
 
 Run the document extraction module:
 
 ```bash
-python extract_documents.py
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+# → starts uvicorn on API_HOST:API_PORT (127.0.0.1:8000)
 ```
+### 6. Test the API
 
-Run the document enhancement module:
+You can use Swagger UI / Postman to send a request to endpoint /api/claims/extract with the input PDF. 
+Alternatively, you can use PowerShell and curl:
 
-```bash
-python enhance_documents.py
+curl.exe -X POST "http://127.0.0.1:8000/api/claims/extract" -F "file=@C:\HealthcareAI\input\UB_04.pdf"
+
+## Endpoints
+
+```table
+Method	Path	Purpose
+GET    /health	Liveness probe
+GET    /docs    Swagger UI
+POST    /api/claims/extract    PDF Processing endpoint
+```
+### Expected Rest API Response
+
+```text
+{
+    "processing_id": "a1b2c3d4e5f67890a1b2c3d4e5f67890",
+    "status": "COMPLETED",
+    "input_file": "CMS_1500.pdf",
+    "document_type": "CMS-1500",
+    "validation_status": "BASIC_CHECKS_PASSED",
+    "processing_time_seconds": 8.42,
+    "input_blob": {
+        "container": "healthcare-input",
+        "path": "a1b2c3d4e5f67890a1b2c3d4e5f67890/CMS_1500.pdf"
+    },
+    "output_blobs": {
+        "container": "healthcare-output",
+        "raw_json": "raw/a1b2c3d4e5f67890a1b2c3d4e5f67890/CMS_1500_raw.json",
+        "simplified_json": "simplified/a1b2c3d4e5f67890a1b2c3d4e5f67890/CMS_1500_simplified.json",
+        "enhanced_json": "enhanced/a1b2c3d4e5f67890a1b2c3d4e5f67890/CMS_1500_enhanced.json"
+    }
+}
 ```
 
 ## Sample Structured JSON Output
@@ -249,6 +242,20 @@ The following example illustrates a simplified healthcare claims JSON structure 
   ],
   "total_charge": 150.00
 }
+```
+
+### Environment Variables
+
+```table
+Environment variable	Purpose
+DOCUMENTINTELLIGENCE_ENDPOINT	Azure Document Intelligence service endpoint
+DOCUMENTINTELLIGENCE_KEY	Authentication key for Document Intelligence
+AZURE_OPENAI_ENDPOINT	Azure OpenAI service endpoint
+AZURE_OPENAI_KEY	Authentication key for Azure OpenAI
+AZURE_OPENAI_DEPLOYMENT	GPT model deployment for structured data extraction
+AZURE_STORAGE_ACCOUNT_URL	Azure Blob Storage account endpoint
+AZURE_STORAGE_INPUT_CONTAINER	Container for input healthcare PDFs
+AZURE_STORAGE_OUTPUT_CONTAINER	Container for raw, simplified and enhanced JSON files
 ```
 
 ## Disclaimer
