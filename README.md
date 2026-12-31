@@ -180,26 +180,24 @@ curl.exe -X POST "http://127.0.0.1:8000/api/claims/extract" -F "file=@C:\Healthc
 ```
 ### Expected Rest API Response
 
-```text
 {
-    "processing_id": "a1b2c3d4e5f67890a1b2c3d4e5f67890",
-    "status": "COMPLETED",
-    "input_file": "CMS_1500.pdf",
-    "document_type": "CMS-1500",
-    "validation_status": "BASIC_CHECKS_PASSED",
-    "processing_time_seconds": 8.42,
-    "input_blob": {
-        "container": "healthcare-input",
-        "path": "a1b2c3d4e5f67890a1b2c3d4e5f67890/CMS_1500.pdf"
-    },
-    "output_blobs": {
-        "container": "healthcare-output",
-        "raw_json": "raw/a1b2c3d4e5f67890a1b2c3d4e5f67890/CMS_1500_raw.json",
-        "simplified_json": "simplified/a1b2c3d4e5f67890a1b2c3d4e5f67890/CMS_1500_simplified.json",
-        "enhanced_json": "enhanced/a1b2c3d4e5f67890a1b2c3d4e5f67890/CMS_1500_enhanced.json"
-    }
+  "processing_id": "bdb88b8d987f4fffa37e9de5d900f1fe",
+  "status": "COMPLETED",
+  "input_file": "sampleUB-04_inpatient.pdf",
+  "document_type": "UB-04",
+  "validation_status": "REVIEW_REQUIRED",
+  "processing_time_seconds": 32.34,
+  "input_blob": {
+    "container": "healthcare-input",
+    "path": "bdb88b8d987f4fffa37e9de5d900f1fe/sampleUB-04_inpatient.pdf"
+  },
+  "output_blobs": {
+    "container": "healthcare-output",
+    "raw_json": "raw/bdb88b8d987f4fffa37e9de5d900f1fe/sampleUB-04_inpatient_raw.json",
+    "simplified_json": "simplified/bdb88b8d987f4fffa37e9de5d900f1fe/sampleUB-04_inpatient_simplified.json",
+    "enhanced_json": "enhanced/bdb88b8d987f4fffa37e9de5d900f1fe/sampleUB-04_inpatient_enhanced.json"
+  }
 }
-```
 
 ## Sample Structured JSON Output
 
@@ -207,31 +205,114 @@ The following example illustrates a simplified healthcare claims JSON structure 
 
 ```json
 {
-  "claim_type": "CMS-1500",
-  "claim_id": "SAMPLE-001",
-  "patient": {
-    "name": "Sample Patient",
-    "member_id": "MEM001"
-  },
-  "provider": {
-    "name": "Sample Medical Practice"
-  },
-  "diagnosis_codes": [
-    "I10"
-  ],
-  "service_lines": [
-    {
-      "procedure_code": "99213",
-      "units": 1,
-      "charge_amount": 150.00
+    "source_file": "bdb88b8d987f4fffa37e9de5d900f1fe/sampleUB-04_inpatient.pdf",
+    "model_deployment": "gpt-4.1-mini",
+    "claim": {
+        "document_type": "UB-04",
+        "claim_type": "Institutional",
+        "patient": {
+            "name": "MEMBER, IM A",
+            "date_of_birth": "1975-09-25",
+            "sex": "M",
+            "account_number": "03 7654321",
+            "medical_record_number": null
+        },
+        "insurance": {
+            "insured_name": "SAME",
+            "insured_id": "1234567890",
+            "payer_name": "T19 Medicaid",
+            "policy_number": null
+        },
+        "provider": {
+            "billing_provider_name": "IM BILLING HOSPITAL 1 W. WILSON ANYTOWN WI 55555-1234",
+            "billing_provider_npi": "0111111110"
+        },
+        "diagnosis_codes": [
+            {
+                "pointer": null,
+                "code": "9661"
+            },
+            {
+                "pointer": null,
+                "code": "78039"
+            },
+            {
+                "pointer": null,
+                "code": "72989"
+            },
+            {
+                "pointer": null,
+                "code": "7813"
+            },
+            {
+                "pointer": null,
+                "code": "43820"
+            },
+            {
+                "pointer": null,
+                "code": "43811"
+            }
+        ],
+        "service_lines": [
+            {
+                "service_from_date": "2011-05-08",
+                "service_to_date": "2011-05-20",
+                "procedure_code": null,
+                "revenue_code": "0120",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "4.0",
+                "charge": null
+            },
+            {
+                "service_from_date": "2011-05-08",
+                "service_to_date": "2011-05-20",
+                "procedure_code": null,
+                "revenue_code": "0250",
+                "place_of_service": null,
+                "diagnosis_pointer": null,
+                "units": "19.0",
+                "charge": null
+            }            
+        ],
+        "admission": {
+            "admission_date": "2011-05-08",
+            "statement_from_date": "2011-05-08",
+            "statement_to_date": "2011-09-08",
+            "discharge_status": "01",
+            "type_of_bill": "111"
+        },
+        "billing": {
+            "total_charge": null,
+            "amount_paid": null,
+            "currency": "USD"
+        },
+        "extraction_warnings": [
+            "Service line charges are missing",
+            "Some procedure codes and HCPCS codes are missing or unreadable",
+            "Diagnosis pointers to service lines are missing",
+            "Non-covered charges and total charges amounts are missing"
+        ]
+    },
+    "validation": {
+        "status": "REVIEW_REQUIRED",
+        "issues": [
+            "Service line charges are missing",
+            "Some procedure codes and HCPCS codes are missing or unreadable",
+            "Diagnosis pointers to service lines are missing",
+            "Non-covered charges and total charges amounts are missing",
+            "Total claim charge is missing or invalid.",
+            "One or more service charges are invalid."
+        ]
+    },
+    "token_usage": {
+        "input_tokens": 4889,
+        "output_tokens": 765
     }
-  ],
-  "total_charge": 150.00
 }
 ```
 
 ### Environment Variables
-
 
 | Environment variable | Purpose |
 |---|---|
