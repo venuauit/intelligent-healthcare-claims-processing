@@ -20,10 +20,7 @@ This application leverages Azure AI services to extract healthcare claims data f
 
 ## Architecture
 
-CMS-1500 / UB-04 Claim Forms (PDF)
-                 │
-                 ▼
-     Azure Blob Storage (Input)
+Azure Blob Storage (Input)
                  │
                  ▼
        extract_documents.py
@@ -56,7 +53,6 @@ CMS-1500 / UB-04 Claim Forms (PDF)
                                    │
                                    ▼
                      Downstream Database / QNXT
-                         (Future Integration)
 
 - Azure Blob Storage (blob_storage.py) — Manages retrieval of input healthcare claim documents and storage of generated JSON files.
 - Document Extraction (extract_documents.py) — Leverages Azure AI Document Intelligence to analyze CMS-1500 and UB-04 documents, extract healthcare claims information, and generate raw and simplified JSON outputs.
