@@ -93,12 +93,13 @@ CMS-1500 / UB-04 Claim Forms (PDF)
                        Downstream Database / QNXT                          
 ```
 
+- REST API Layer (main.py) — Exposes a REST API endpoint (FastAPI) to receive CMS-1500 and UB-04 healthcare claim documents, orchestrates the end-to-end document processing workflow, and returns the processing results to the client.
 - Azure Blob Storage (blob_storage.py) — Manages retrieval of input healthcare claim documents and storage of generated JSON files.
 - Document Extraction (extract_documents.py) — Leverages Azure AI Document Intelligence to analyze CMS-1500 and UB-04 documents, extract healthcare claims information, and generate raw and simplified JSON outputs.
 - Document Enhancement (enhance_documents.py) — Leverages Azure OpenAI to enhance, normalize, and transform extracted healthcare claims information into structured data.
 - Healthcare Schema (healthcare_schema.py) — Defines a standardized data structure for representing patient, provider, insurance, diagnosis, procedure, and billing information.
 - Output Storage — Persists raw, simplified, and enhanced JSON files in Azure Blob Storage for downstream consumption.
-- Downstream Integration (Future Enhancement) — Enables integration of structured claims data with healthcare databases and payer administration platforms such as TriZetto QNXT.
+- Downstream Integration — Enables integration of structured claims data with healthcare databases and payer administration platforms such as TriZetto QNXT.
                          
 ## Key Features
 
