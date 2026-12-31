@@ -246,17 +246,17 @@ The following example illustrates a simplified healthcare claims JSON structure 
 
 ### Environment Variables
 
-```table
-Environment variable	Purpose
-DOCUMENTINTELLIGENCE_ENDPOINT	Azure Document Intelligence service endpoint
-DOCUMENTINTELLIGENCE_KEY	Authentication key for Document Intelligence
-AZURE_OPENAI_ENDPOINT	Azure OpenAI service endpoint
-AZURE_OPENAI_KEY	Authentication key for Azure OpenAI
-AZURE_OPENAI_DEPLOYMENT	GPT model deployment for structured data extraction
-AZURE_STORAGE_ACCOUNT_URL	Azure Blob Storage account endpoint
-AZURE_STORAGE_INPUT_CONTAINER	Container for input healthcare PDFs
-AZURE_STORAGE_OUTPUT_CONTAINER	Container for raw, simplified and enhanced JSON files
-```
+
+| Environment variable | Purpose |
+|---|---|
+| `DOCUMENTINTELLIGENCE_ENDPOINT` | Azure Document Intelligence service endpoint |
+| DOCUMENTINTELLIGENCE_KEY | Authentication key for Document Intelligence |
+| AZURE_OPENAI_ENDPOINT | Azure OpenAI service endpoint |
+| AZURE_OPENAI_KEY | Authentication key for Azure OpenAI |
+| AZURE_OPENAI_DEPLOYMENT | GPT model deployment for structured data extraction |
+| AZURE_STORAGE_ACCOUNT_URL | Azure Blob Storage account endpoint |
+| AZURE_STORAGE_INPUT_CONTAINER | Container for input healthcare PDFs |
+| AZURE_STORAGE_OUTPUT_CONTAINER | Container for raw, simplified and enhanced JSON files |
 
 ## Disclaimer
 
