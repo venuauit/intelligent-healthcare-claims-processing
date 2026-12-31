@@ -28,7 +28,7 @@ flowchart TD
     B["FastAPI Endpoint<br/>Upload CMS-1500 / UB-04 PDF"]
     C["Azure Blob Storage - Input"]
     D["extract_documents.py"]
-    E["Azure AI Document Intelligence<br/>OCR and Document Analysis<br/>Text and Table Extraction<br/>Claim Information Extraction"]
+    E["Azure AI Document Intelligence<br/>[OCR and Document Analysis,<br/>Text and Table Extraction,<br/>Claim Information Extraction]"]
     F["Raw JSON"]
     G["Simplified JSON"]
     H["enhance_documents.py"]
@@ -119,6 +119,7 @@ CMS-1500 / UB-04 Claim Forms (PDF)
 ```text
 | Technology | Purpose |
 
+| Python FastAPI | Expose endpoint to upload Medical claim PDF and extract data in JSON format |
 | Python | Application development and orchestration |
 | Azure AI Document Intelligence | Document analysis, OCR and data extraction |
 | Azure OpenAI | Intelligent data enhancement and normalization |
@@ -127,11 +128,12 @@ CMS-1500 / UB-04 Claim Forms (PDF)
 | REST APIs | Integration with Azure AI services |
 | Visual Studio Code | Development environment |
 | GitHub | Source code management and version control |
+| Swagger UI / Postman | API Testing |
 ```
 
 ## Application Workflow
 
-1. Upload CMS-1500 or UB-04 healthcare claim documents to Azure Blob Storage.
+1. Invoke the FastAPI endpoint to upload CMS-1500 or UB-04 healthcare claim documents to Azure Blob Storage.
 2. Retrieve input PDF documents using the Python application.
 3. Submit documents to Azure AI Document Intelligence for analysis.
 4. Extract text, tables, and relevant healthcare claims information.
@@ -141,11 +143,13 @@ CMS-1500 / UB-04 Claim Forms (PDF)
 8. Map the information to a standardized healthcare claims schema.
 9. Store generated JSON files in Azure Blob Storage.
 10. Make structured data available for downstream database and healthcare system integration.
+11. API Response returned with extracted JSON information
 
 ## Repository Structure
 
 ```text
 intelligent-healthcare-claims-processing/
+├── main.py
 ├── blob_storage.py
 ├── extract_documents.py
 ├── enhance_documents.py
@@ -161,12 +165,16 @@ intelligent-healthcare-claims-processing/
 
 ```text
 - Python 3.10 or later
+- FastAPI (Develop Rest API endpoints)
+- Uvicorn (Host and execute the FastAPI application)
+- Pydantic (API request and response validation)
 - Microsoft Azure subscription
 - Azure AI Document Intelligence resource
 - Azure OpenAI resource and model deployment
 - Azure Storage Account
 - Git
 - Visual Studio Code (optional)
+- SwaggerUI (Automatically generated interactive API documentation)
 ```
 
 ## Setup
